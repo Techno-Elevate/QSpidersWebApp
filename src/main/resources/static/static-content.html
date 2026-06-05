@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Static Content · QSpiders</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">Q</span>
+        <span class="brand-text">QSpiders<span class="brand-sub">Web</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/hello?name=Guest">Hello URL</a>
+        <a class="nav-link active" href="/static-content.html">Static Page</a>
+        <a class="nav-link" href="/greet">Greet Form</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <section class="hero-panel" style="margin-bottom: 1.5rem;">
+      <p class="eyebrow">Static resources</p>
+      <h1 class="hero-title">Serving <span class="accent">rich HTML</span> without a controller</h1>
+      <p class="lead">
+        This page lives at <code>src/main/resources/static/static-content.html</code>.
+        Spring Boot maps everything under <code>/static</code> to the web root automatically.
+      </p>
+      <div class="badge-row">
+        <span class="badge">No @Controller</span>
+        <span class="badge">Classpath resource</span>
+        <span class="badge">Cache-friendly</span>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="card article-body">
+        <h2>How static serving works</h2>
+        <p>
+          When you place files in <code>src/main/resources/static/</code>, Spring Boot's
+          resource handler exposes them at <code>/filename</code>. CSS, images, and JavaScript
+          in subfolders (like <code>/css/style.css</code>) are served the same way.
+        </p>
+
+        <h2>When to use static pages</h2>
+        <ul>
+          <li><strong>Marketing &amp; landing pages</strong> — fast to ship, easy to cache</li>
+          <li><strong>Documentation</strong> — guides, FAQs, release notes</li>
+          <li><strong>Assets</strong> — stylesheets, fonts, icons, client-side scripts</li>
+          <li><strong>SPAs</strong> — ship a built <code>index.html</code> from React/Vue/Angular</li>
+        </ul>
+
+        <h2>Static vs dynamic</h2>
+        <p>
+          Use a <strong>controller</strong> when content depends on request data (query params,
+          form fields, headers, session). Use <strong>static files</strong> when the content is
+          the same for every visitor — like this page.
+        </p>
+
+        <h2>Try it yourself</h2>
+        <p>Add a new file under <code>static/</code>, restart the app, and open it at
+          <code>http://localhost:8080/your-file.html</code>. No Java changes required.</p>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="/hello?name=Developer">Dynamic hello</a>
+          <a class="btn btn-ghost" href="/greet">Greet form</a>
+        </div>
+      </article>
+
+      <aside class="sidebar-card">
+        <h3>On this demo</h3>
+        <ul class="sidebar-list">
+          <li>File: static-content.html</li>
+          <li>URL: /static-content.html</li>
+          <li>Type: text/html</li>
+          <li>Handler: ResourceHttpRequestHandler</li>
+        </ul>
+        <h3 style="margin-top: 1.25rem;">Related endpoints</h3>
+        <ul class="sidebar-list">
+          <li><a href="/hello?name=Bob">/hello?name=Bob</a></li>
+          <li><a href="/greet">/greet (form)</a></li>
+          <li><a href="/">Home</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>QSpiders Web App · Spring Boot demo · Built with Java &amp; Maven</p>
+  </footer>
+</body>
+</html>

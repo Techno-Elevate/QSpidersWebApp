@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Home · QSpiders</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">Q</span>
+        <span class="brand-text">QSpiders<span class="brand-sub">Web</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link active" href="/">Home</a>
+        <a class="nav-link" href="/hello?name=Guest">Hello URL</a>
+        <a class="nav-link" href="/static-content.html">Static Page</a>
+        <a class="nav-link" href="/greet">Greet Form</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <section class="hero">
+      <div class="hero-panel">
+        <p class="eyebrow">Spring Boot · Java 17 · Maven</p>
+        <h1 class="hero-title">Learn web basics with <span class="accent">live demos</span></h1>
+        <p class="lead">
+          A hands-on starter app showing three common patterns: query parameters,
+          static resources, and HTML form submission — all running on Spring MVC.
+        </p>
+        <div class="hero-stats">
+          <div class="stat"><strong>3</strong><span>Interactive demos</span></div>
+          <div class="stat"><strong>8080</strong><span>Default port</span></div>
+          <div class="stat"><strong>GET + POST</strong><span>HTTP methods</span></div>
+        </div>
+        <div class="tech-strip">
+          <span class="tech-chip">Spring Boot 3</span>
+          <span class="tech-chip">Java 17</span>
+          <span class="tech-chip">Maven</span>
+          <span class="tech-chip">Embedded Tomcat</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card">
+          <h3>Quick start</h3>
+          <pre class="terminal"><span class="prompt">$</span> mvn spring-boot:run
+<span class="prompt">→</span> http://localhost:8080</pre>
+        </div>
+        <div class="visual-card">
+          <h3>What you'll try</h3>
+          <p>Pass a name in the URL, browse a static page, or submit a form — each maps to a real Spring controller pattern.</p>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Explore the demos</h2>
+    <p class="section-sub">Click any card to open the live endpoint.</p>
+
+    <section class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>Hello via URL</h3>
+        <p>Send a name as a query parameter. Spring reads <code>name</code> and returns a personalized greeting.</p>
+        <span class="feature-url">/hello?name=Alice</span>
+        <a class="btn btn-primary" href="/hello?name=Alice">Open demo</a>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Static content</h3>
+        <p>HTML served directly from <code>classpath:/static</code> — no controller needed. Ideal for docs, assets, and marketing pages.</p>
+        <span class="feature-url">/static-content.html</span>
+        <a class="btn btn-primary" href="/static-content.html">View page</a>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">✍️</div>
+        <h3>Greet form</h3>
+        <p>Capture a name in a text field. On submit, POST to the server and get <strong>Hello &lt;name&gt;</strong> back.</p>
+        <span class="feature-url">/greet</span>
+        <a class="btn btn-primary" href="/greet">Try the form</a>
+      </article>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <p>QSpiders Web App · Spring Boot demo · Built with Java &amp; Maven</p>
+  </footer>
+</body>
+</html>
